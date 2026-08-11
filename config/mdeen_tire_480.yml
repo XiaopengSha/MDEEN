@@ -1,11 +1,4 @@
-# nanodet-plus-m_416
-# COCO mAP(0.5:0.95) = 0.304
-#             AP_50  = 0.459
-#             AP_75  = 0.317
-#           AP_small = 0.106
-#               AP_m = 0.322
-#               AP_l = 0.477
-save_dir: workspace/nanodet-plus-m_416_LCNet_1.0x_light
+save_dir: workspace/mdeen-tire
 model:
   weight_averager:
     name: ExpMovingAverager
@@ -14,23 +7,21 @@ model:
     name: NanoDetPlus
     detach_epoch: 10
     backbone:
-      name: PPLCNet_light
-      model_size: 0.5
+      name: ShuffleNetV2_lite
+      model_size: 1.0x
+      out_stages: [2,3,4]
       activation: LeakyReLU
-      se_activation: LeakyReLU
-      pretrain: True 
     fpn:
       name: GhostPAN_light
-      in_channels: [64, 128, 256]
+      in_channels: [128, 256, 512]
       out_channels: 96
       kernel_size: 5
       num_extra_level: 1
       use_depthwise: True
-      upsample_mode: nearest
       activation: LeakyReLU
     head:
-      name: NanoDetPlusHead_light
-      num_classes: 6
+      name: NanoDetPlusHead
+      num_classes: 4
       input_channel: 96
       feat_channels: 96
       stacked_convs: 2
@@ -52,13 +43,11 @@ model:
         loss_bbox:
           name: SIoULoss
           loss_weight: 2.0
-      use_4stride_onnx: True
-    # Auxiliary head, only use in training time.
     aux_head:
-      name: SimpleConvHead_GFLv2
-      num_classes: 6
-      input_channel: 192
-      feat_channels: 192
+      name: SimpleConvHead
+      num_classes: 4
+      input_channel: 480
+      feat_channels: 480
       stacked_convs: 4
       strides: [8, 16, 32, 64]
       activation: LeakyReLU
@@ -66,14 +55,14 @@ model:
 data:
   train:
     name: CocoDataset
-    img_path: cocodata/images/train
-    ann_path: cocodata/labels/train/train.json
-    input_size: [192,192] #[w,h]
-    keep_ratio: True
-    pipeline: 
+    img_path: datasets/tire/images/train
+    ann_path: datasets/tire/annotations/train.json
+    input_size: [480,480] #[w,h]
+    keep_ratio: False
+    pipeline:
       perspective: 0.0
       scale: [0.6, 1.4]
-      # stretch: [[0.8, 1.2], [0.8, 1.2]]
+      stretch: [[0.8, 1.2], [0.8, 1.2]]
       rotation: 0
       shear: 0
       translate: 0.2
@@ -84,20 +73,20 @@ data:
       normalize: [[103.53, 116.28, 123.675], [57.375, 57.12, 58.395]]
   val:
     name: CocoDataset
-    img_path: cocodata/images/val
-    ann_path: cocodata/labels/val/val.json
-    input_size: [192,192] #[w,h]
-    keep_ratio: True
+    img_path: datasets/tire/images/val
+    ann_path: datasets/tire/annotations/val.json
+    input_size: [480,480] #[w,h]
+    keep_ratio: False
     pipeline:
       normalize: [[103.53, 116.28, 123.675], [57.375, 57.12, 58.395]]
 device:
-  gpu_ids: [0]
+  gpu_ids: [0] # Set like [0, 1, 2, 3] if you have multi-GPUs
   workers_per_gpu: 10
-  batchsize_per_gpu: 216
+  batchsize_per_gpu: 32
   precision: 32 # set to 16 to use AMP training
 schedule:
-  # resume:
-  #   load_model:"model/pretrained_model/lcnet_1.0x_hswish_pretrained_with_coco2017.pth"
+#  resume:
+#  load_model:
   optimizer:
     name: AdamW
     lr: 0.001
@@ -119,4 +108,4 @@ evaluator:
 log:
   interval: 50
 
-class_names: ['crazing', 'inclusion', 'patches', 'pitted_surface', 'rolled-in_scale', 'scratches']
+class_names: ['tread_overlap', 'sidewall_cracking', 'impurity', 'tread_cracking']

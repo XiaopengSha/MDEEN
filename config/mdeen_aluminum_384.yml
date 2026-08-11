@@ -1,11 +1,4 @@
-# nanodet-plus-m_320
-# COCO mAP(0.5:0.95) = 0.270
-#             AP_50  = 0.418
-#             AP_75  = 0.281
-#           AP_small = 0.083
-#               AP_m = 0.278
-#               AP_l = 0.451
-save_dir: workspace/nanodet-plus-m_320
+save_dir: workspace/mdeen-aluminum
 model:
   weight_averager:
     name: ExpMovingAverager
@@ -31,7 +24,7 @@ model:
     head:
       name: NanoDetPlusHead
       # name: NanoDetPlusHead_light
-      num_classes: 6
+      num_classes: 4
       input_channel: 96
       feat_channels: 96
       stacked_convs: 2
@@ -56,7 +49,7 @@ model:
     # Auxiliary head, only use in training time.
     aux_head:
       name: SimpleConvHead
-      num_classes: 6
+      num_classes: 4
       input_channel: 192
       feat_channels: 192
       stacked_convs: 4
@@ -66,9 +59,9 @@ model:
 data:
   train:
     name: CocoDataset
-    img_path: cocodata/images/train
-    ann_path: cocodata/labels/train/train.json
-    input_size: [192,192] #[w,h]
+    img_path: datasets/aluminum/images/train
+    ann_path: datasets/aluminum/annotations/train.json
+    input_size: [384,384] #[w,h]
     keep_ratio: False
     pipeline:
       perspective: 0.0
@@ -84,16 +77,16 @@ data:
       normalize: [[103.53, 116.28, 123.675], [57.375, 57.12, 58.395]]
   val:
     name: CocoDataset
-    img_path: cocodata/images/val
-    ann_path: cocodata/labels/val/val.json
-    input_size: [192,192] #[w,h]
+    img_path: datasets/aluminum/images/val
+    ann_path: datasets/aluminum/annotations/val.json
+    input_size: [384,384] #[w,h]
     keep_ratio: False
     pipeline:
       normalize: [[103.53, 116.28, 123.675], [57.375, 57.12, 58.395]]
 device:
   gpu_ids: [0] # Set like [0, 1, 2, 3] if you have multi-GPUs
   workers_per_gpu: 10
-  batchsize_per_gpu: 216
+  batchsize_per_gpu: 32
   precision: 32 # set to 16 to use AMP training
 schedule:
 #  resume:
@@ -119,4 +112,4 @@ evaluator:
 log:
   interval: 50
 
-class_names: ['crazing', 'inclusion', 'patches', 'pitted_surface', 'rolled-in_scale', 'scratches']
+class_names: ['pinhole', 'stain', 'scratch', 'crease']
