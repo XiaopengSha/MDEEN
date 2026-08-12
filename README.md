@@ -1,13 +1,10 @@
 <h1 align="center">MDEEN</h1>
 
 <p align="center">
-<strong>Multi-Scale Dynamic Edge Enhancement Network for Defects in Highly Concealed Industrial Products</strong>
+  <strong>Multi-Scale Dynamic Edge Enhancement Network for Defects in Highly Concealed Industrial Products</strong>
 </p>
 
-
-# MDEEN
-**Multi-Scale Dynamic Edge Enhancement Network for Defects in Highly Concealed Industrial Products.**
-MDEEN is a lightweight industrial defect detection framework designed for highly concealed defects with weak boundaries,homogeneous textures, and large scale variations.
+MDEEN is a lightweight industrial defect detection framework designed for highly concealed defects with weak boundaries, homogeneous textures, and large scale variations.
 
 The framework contains three principal feature enhancement modules:
 
