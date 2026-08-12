@@ -1,4 +1,8 @@
-<div align="center">
+<h1 align="center">MDEEN</h1>
+
+<p align="center">
+<strong>Multi-Scale Dynamic Edge Enhancement Network for Defects in Highly Concealed Industrial Products</strong>
+</p>
 
 
 # MDEEN
@@ -42,24 +46,21 @@ conda install pytorch torchvision cudatoolkit=11.1 -c pytorch -c conda-forge
 
 ```shell script
 git clone https://github.com/XiaopengSha/MDEEN.git
-cd mdeen
+cd MDEEN
 ```
 
-4. Install requirements
+4. Install the dependencies and MDEEN:
 
-```shell script
+```bash
 pip install -r requirements.txt
-```
-
-5. Setup NanoDet
-```shell script
-python setup.py develop
+pip install -e .
 ```
 
 ## Dataset Preparation
 
 Please organize the datasets as follows:
 
+```text
 datasets/
 ├── NEU-DET/
 │   ├── images/
@@ -88,41 +89,50 @@ datasets/
         ├── train.json
         ├── val.json
         └── test.json
+```
 
 ## Training
 
 ### NEU-DET
 
+```bash
 python tools/train.py config/mdeen_neu_det_192.yml 
+```
 
 ### Tire Dataset
 
+```bash
 python tools/train.py config/mdeen_tire_480.yml 
+```
 
 ### Aluminum Dataset
 
+```bash
 python tools/train.py config/mdeen_aluminum_384.yml 
+```
 
 ## Evaluation
 
+```bash
 python tools/test.py \
     --task val \
     --config config/mdeen_neu_det_192.yml \
     --model checkpoints/mdeen_neu_det.ckpt
-
+```
 
 ## ONNX Export
 
+```bash
 python tools/export_onnx.py \
     --cfg_path config/mdeen_neu_det_192.yml \
     --model_path checkpoints/mdeen_neu_det.ckpt \
     --out_path checkpoints/mdeen_neu_det.onnx \
     --input_shape 192,192
-
+```
 
 ## License
 
-This project is released under the [Apache License 2.0](LICENSE).
+This project is released under the [MIT License](LICENSE).
 
 ## Acknowledgement
 This project is built upon the excellent open-source model [NanoDet](https://github.com/RangiLyu/nanodet). We sincerely thank the authors for their great work!
